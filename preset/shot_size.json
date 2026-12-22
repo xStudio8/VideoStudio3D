@@ -1,0 +1,11 @@
+{
+  "extreme_close_up": {"lens_mm": 85, "subject_height_m": 0.25, "fstop": 1.8, "fill": 0.9},
+  "close_up":         {"lens_mm": 65, "subject_height_m": 0.35, "fstop": 2.0, "fill": 0.85},
+  "medium_close_up":  {"lens_mm": 50, "subject_height_m": 0.60, "fstop": 2.2, "fill": 0.8},
+  "medium":           {"lens_mm": 40, "subject_height_m": 1.10, "fstop": 2.8, "fill": 0.75},
+  "medium_wide":      {"lens_mm": 32, "subject_height_m": 1.50, "fstop": 4.0, "fill": 0.7},
+  "wide":             {"lens_mm": 24, "subject_height_m": 2.20, "fstop": 5.6, "fill": 0.65},
+  "extreme_wide":     {"lens_mm": 18, "subject_height_m": 4.00, "fstop": 8.0, "fill": 0.6},
+  "over_shoulder":    {"lens_mm": 50, "subject_height_m": 0.90, "fstop": 2.2, "fill": 0.8},
+  "two_shot":         {"lens_mm": 35, "subject_height_m": 1.60, "fstop": 2.8, "fill": 0.72}
+}

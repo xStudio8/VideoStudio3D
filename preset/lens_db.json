@@ -1,0 +1,10 @@
+{
+  "sensors": {
+    "full_frame": {"width_mm": 36.0, "height_mm": 24.0},
+    "super35":    {"width_mm": 24.6, "height_mm": 13.8},
+    "vertical_9x16": {"width_mm": 36.0, "height_mm": 64.0}
+  },
+  "eye_height_m": 1.6,
+  "subject_eye_height_m": 1.5,
+  "distortion": {"24": -0.02, "32": -0.01, "40": 0.0, "50": 0.01, "65": 0.02, "85": 0.03}
+}

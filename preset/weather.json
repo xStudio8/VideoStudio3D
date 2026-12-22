@@ -1,0 +1,12 @@
+{
+  "clear":     {"fog_density": 0.006, "exposure_ev":  0.0, "white_balance_k": 5600, "saturation": 1.00, "vignette": 0.10, "vfx": []},
+  "cloudy":    {"fog_density": 0.008, "exposure_ev": -0.3, "white_balance_k": 6400, "saturation": 0.98, "vignette": 0.11, "vfx": []},
+  "overcast":  {"fog_density": 0.010, "exposure_ev": -0.5, "white_balance_k": 7000, "saturation": 0.95, "vignette": 0.12, "vfx": []},
+  "rain":      {"fog_density": 0.020, "exposure_ev": -1.0, "white_balance_k": 7500, "saturation": 1.12, "vignette": 0.30, "vfx": [{"effect": "rain", "asset": "fx/rain_heavy", "intensity": 1.0}]},
+  "storm":     {"fog_density": 0.028, "exposure_ev": -1.3, "white_balance_k": 7800, "saturation": 1.08, "vignette": 0.34, "vfx": [{"effect": "rain", "asset": "fx/rain_heavy", "intensity": 1.0}, {"effect": "wind", "asset": "fx/wind_strong", "intensity": 0.8}]},
+  "snow":      {"fog_density": 0.018, "exposure_ev": -0.6, "white_balance_k": 7200, "saturation": 0.92, "vignette": 0.22, "vfx": [{"effect": "snow", "asset": "fx/snow_heavy", "intensity": 1.0}]},
+  "fog":       {"fog_density": 0.080, "exposure_ev": -0.7, "white_balance_k": 6800, "saturation": 0.90, "vignette": 0.20, "vfx": []},
+  "mist":      {"fog_density": 0.020, "exposure_ev": -0.5, "white_balance_k": 7000, "saturation": 0.94, "vignette": 0.18, "vfx": [{"effect": "mist", "asset": "fx/mist_ground", "intensity": 0.6}]},
+  "sandstorm": {"fog_density": 0.060, "exposure_ev": -0.9, "white_balance_k": 5200, "saturation": 0.88, "vignette": 0.30, "vfx": [{"effect": "sand", "asset": "fx/sand_storm", "intensity": 1.0}]},
+  "ash":       {"fog_density": 0.045, "exposure_ev": -1.1, "white_balance_k": 6000, "saturation": 0.82, "vignette": 0.32, "vfx": [{"effect": "ash", "asset": "fx/ash_fall", "intensity": 0.9}]}
+}

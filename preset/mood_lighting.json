@@ -1,0 +1,14 @@
+{
+  "calm":       {"key_type": "soft",  "azimuth_deg": 25, "elevation_deg": 30, "fill_ratio": 0.55, "color_temp_k": 4300, "intensity_lumen": 650},
+  "tense":      {"key_type": "drama", "azimuth_deg": 35, "elevation_deg": 40, "fill_ratio": 0.25, "color_temp_k": 3200, "intensity_lumen": 800},
+  "warm":       {"key_type": "soft",  "azimuth_deg": 20, "elevation_deg": 25, "fill_ratio": 0.70, "color_temp_k": 3800, "intensity_lumen": 700},
+  "mysterious": {"key_type": "noir",  "azimuth_deg": 55, "elevation_deg": 50, "fill_ratio": 0.15, "color_temp_k": 5200, "intensity_lumen": 750},
+  "sad":        {"key_type": "cool",  "azimuth_deg": 45, "elevation_deg": 35, "fill_ratio": 0.30, "color_temp_k": 6500, "intensity_lumen": 500},
+  "cold":       {"key_type": "cool",  "azimuth_deg": 50, "elevation_deg": 40, "fill_ratio": 0.28, "color_temp_k": 7000, "intensity_lumen": 620},
+  "dramatic":   {"key_type": "noir",  "azimuth_deg": 45, "elevation_deg": 50, "fill_ratio": 0.20, "color_temp_k": 5600, "intensity_lumen": 900},
+  "soft":       {"key_type": "soft",  "azimuth_deg": 22, "elevation_deg": 28, "fill_ratio": 0.65, "color_temp_k": 4200, "intensity_lumen": 660},
+  "noir":       {"key_type": "noir",  "azimuth_deg": 55, "elevation_deg": 50, "fill_ratio": 0.10, "color_temp_k": 5600, "intensity_lumen": 900},
+  "neutral":    {"key_type": "soft",  "azimuth_deg": 30, "elevation_deg": 35, "fill_ratio": 0.50, "color_temp_k": 5000, "intensity_lumen": 680},
+  "hopeful":    {"key_type": "soft",  "azimuth_deg": 30, "elevation_deg": 35, "fill_ratio": 0.60, "color_temp_k": 4800, "intensity_lumen": 720},
+  "desperate":  {"key_type": "drama", "azimuth_deg": 50, "elevation_deg": 45, "fill_ratio": 0.18, "color_temp_k": 6000, "intensity_lumen": 780}
+}

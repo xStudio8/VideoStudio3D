@@ -1,0 +1,7 @@
+{
+  "confront":     {"spacing_m": 2.40, "layout": "axis_symmetric", "facing": "each_other"},
+  "side_by_side": {"spacing_m": 0.90, "layout": "line",           "facing": "same"},
+  "circle":       {"radius_m": 1.60,  "layout": "ring",           "facing": "center"},
+  "single":       {"spacing_m": 0.00, "layout": "point",          "facing": "camera"},
+  "interrogate":  {"spacing_m": 1.20, "layout": "offset",         "facing": "each_other"}
+}

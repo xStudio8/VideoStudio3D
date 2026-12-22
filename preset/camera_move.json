@@ -1,0 +1,15 @@
+{
+  "static":      {"easing": "linear",       "dolly_scale": 1.0,  "yaw_deg": 0.0},
+  "dolly_in":    {"easing": "cubic_in_out", "dolly_scale": 0.7,  "yaw_deg": 0.0},
+  "dolly_out":   {"easing": "cubic_in_out", "dolly_scale": 1.4,  "yaw_deg": 0.0},
+  "pan_left":    {"easing": "sine_in_out",  "dolly_scale": 1.0,  "yaw_deg": -14.0},
+  "pan_right":   {"easing": "sine_in_out",  "dolly_scale": 1.0,  "yaw_deg": 14.0},
+  "tilt_up":     {"easing": "sine_in_out",  "dolly_scale": 1.0,  "pitch_deg": 8.0},
+  "tilt_down":   {"easing": "sine_in_out",  "dolly_scale": 1.0,  "pitch_deg": -8.0},
+  "track_left":  {"easing": "linear",       "dolly_scale": 1.0,  "truck_m": -0.8},
+  "track_right": {"easing": "linear",       "dolly_scale": 1.0,  "truck_m": 0.8},
+  "crane_up":    {"easing": "cubic_in_out", "dolly_scale": 1.0,  "rise_m": 0.6},
+  "crane_down":  {"easing": "cubic_in_out", "dolly_scale": 1.0,  "rise_m": -0.6},
+  "orbit":       {"easing": "sine_in_out",  "dolly_scale": 1.0,  "yaw_deg": 14.0},
+  "handheld":    {"easing": "linear",       "dolly_scale": 1.0,  "noise_m": 0.02}
+}
