@@ -115,6 +115,7 @@ def _axes(src: str, dst: str) -> tuple[tuple[int, int, int], tuple[float, float,
     """返回 (轴索引映射, 符号)。当前只实现 IR↔UE / IR↔Blender，其余经 IR 中转。"""
     if src == dst:
         return ((0, 1, 2), (1.0, 1.0, 1.0))
+    src, dst = _norm(src), _norm(dst)
     if src == "IR" and dst == "UE":
         return (_IR_TO_UE_AXES, (1.0, 1.0, 1.0))
     if src == "UE" and dst == "IR":
@@ -145,7 +146,8 @@ def convert_rotation(r: Rot3, src: str = "IR", dst: str = "UE") -> Rot3:
     轴交换后手性变化时，绕被交换轴的角度需要取反。
     IR(右手,Y-up) -> UE(左手,Z-up)：Y↔Z 交换导致 pitch/yaw 符号翻转。
     """
-    if _norm(src) == _norm(dst):
+    src_n, dst_n = _norm(src), _norm(dst)
+    if src_n == dst_n:
         return Rot3(pitch=r.pitch, yaw=r.yaw, roll=r.roll)
 
     p, y, rl = r.pitch, r.yaw, r.roll

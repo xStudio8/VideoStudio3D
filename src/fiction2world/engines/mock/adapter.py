@@ -35,7 +35,9 @@ class MockAdapter:
     def setup_project(self, config: dict) -> None:
         self.config = config
 
-    def bind_assets(self, binding_path: str) -> None:
+    def bind_assets(self, binding_path: str | None = None) -> None:
+        if not binding_path:
+            self.bindings = {}; return
         from fiction2world.shared.utils.yamlio import load_yaml
         from pathlib import Path
         p = Path(binding_path)
@@ -67,6 +69,12 @@ class MockAdapter:
         return str(output_config.get("out", "out/mock/frame.png"))
 
     def save(self, path: str) -> None:
+        from pathlib import Path as _P
+        p = _P(path)
+        if p.suffix != ".json":
+            p.mkdir(parents=True, exist_ok=True); p = p / "scene.json"
+        else:
+            p.parent.mkdir(parents=True, exist_ok=True)
         ir = self.ir
         payload = {
             "engine": "mock",
@@ -80,7 +88,7 @@ class MockAdapter:
                 "sequences": len(ir.sequences) if ir else 0,
             },
         }
-        dump_json(payload, path, stable=True)
+        dump_json(payload, str(p), stable=True)
 
     # 便于测试断言
     def build_result(self) -> BuildResult:

@@ -1,0 +1,4 @@
+render:
+  samples: 128
+output:
+  master: exr_sequence

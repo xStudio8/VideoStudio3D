@@ -1,5 +1,5 @@
 from __future__ import annotations
-from fiction2world.engines.blender.units.coords import convert_point, convert_rotation
+from fiction2world.shared.units.coords import convert_point, convert_rotation
 
 
 def spawn_character(adapter, actor) -> str:

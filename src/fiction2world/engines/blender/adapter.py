@@ -29,19 +29,19 @@ class BlenderAdapter(EngineAdapter):
             self.bridge.call("wm.read_homefile")
 
     def bind_assets(self, binding_path: str) -> None:
-        from fiction2world.engines.blender.utils.jsonio import load_json
-        from fiction2world.engines.blender.utils.yamlio import load_yaml
         p = Path(binding_path)
         if not p.exists():
             self.bindings = {}
             return
+        from fiction2world.shared.utils.yamlio import load_yaml
+        from fiction2world.shared.utils.jsonio import load_json
         self.bindings = (load_yaml(p) if p.suffix in {".yaml", ".yml"} else load_json(p)) or {}
 
     def spawn_actors(self, world_ir):
-        from fiction2world.engines.ue.spawn.character import spawn_character
-        from fiction2world.engines.ue.spawn.camera import spawn_camera
-        from fiction2world.engines.ue.spawn.light import spawn_light
-        from fiction2world.engines.ue.spawn.prop import spawn_prop
+        from fiction2world.engines.blender.spawn.character import spawn_character
+        from fiction2world.engines.blender.spawn.camera import spawn_camera
+        from fiction2world.engines.blender.spawn.light import spawn_light
+        from fiction2world.engines.blender.spawn.prop import spawn_prop
         self.handles = {}
         for a in world_ir.actors:
             self.handles[a.id] = spawn_character(self, a)
@@ -71,7 +71,16 @@ class BlenderAdapter(EngineAdapter):
         return render(self, output_config)
 
     def save(self, path: str) -> None:
-        self.bridge.call("wm.save_mainfile", filepath=path)
+        p = Path(path)
+        if p.suffix != ".blend":
+            p.mkdir(parents=True, exist_ok=True)
+            p = p / "scene.blend"
+        else:
+            p.parent.mkdir(parents=True, exist_ok=True)
+        self.bridge.call("wm.save_mainfile", filepath=str(p))
+        if self.bridge.offline_log:
+            (p.parent / "blender_commands.json").write_text(
+                __import__("json").dumps(self.bridge.offline_log, ensure_ascii=False, indent=2, default=str))
         if self.bridge.offline_log:
             Path(path).with_suffix(".blender_commands.json").write_text(
                 __import__("json").dumps(self.bridge.offline_log, ensure_ascii=False, indent=2, default=str))

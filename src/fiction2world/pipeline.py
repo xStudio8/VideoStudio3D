@@ -10,13 +10,27 @@ from fiction2world.shared.utils.logging_conf import get_logger
 log = get_logger("pipeline")
 
 
+def _dump_log(problems: list[str], path: Path) -> Path:
+    from fiction2world.shared.utils.jsonio import dump_json
+    path.parent.mkdir(parents=True, exist_ok=True)
+    dump_json({"problems": problems}, path, stable=True)
+    return path
+
+
 class Pipeline:
     def parse(self, input_path: str, out: str = "data/parsed") -> ScriptIR:
         from fiction2world.script2ir.loader import load_source
         from fiction2world.script2ir.parser import parse
-        ir = parse(load_source(input_path))
+        from fiction2world.script2ir.normalizer import normalize
+        from fiction2world.script2ir.validator import validate
+        src = load_source(input_path)
+        ir = normalize(parse(src))
+        problems = validate(ir)
         p = Path(out) / "script.json"
         dump_ir(ir, p)
+        if problems:
+            log.warning("ScriptIR 校验发现 %d 个问题，详见 %s", len(problems),
+                        _dump_log(problems, Path(out) / "_parse_log.json"))
         log.info("ScriptIR → %s", p)
         return ir
 
@@ -39,8 +53,20 @@ class Pipeline:
         handles = adapter.spawn_actors(w)
         adapter.build_sequences(w, handles)
         adapter.apply_environment(w)
-        path = str(Path(out) / engine / "scene")
+        out_root = Path(out)
+        out_root.mkdir(parents=True, exist_ok=True)
+        path = str(out_root / engine / "scene")
+        if binding is None:
+            cand = Path("data/binding") / f"{engine}_binding.json"
+            if cand.exists():
+                binding = str(cand)
+            elif engine != "mock":
+                pass
         adapter.save(path)
+        try:
+            adapter.export_scripts(out_root / engine)  # type: ignore[attr-defined]
+        except AttributeError:
+            pass
         if render:
             adapter.render({"out": str(Path(out) / engine / "render")})
         log.info("[%s] build 完成，对象 %d 个 → %s", engine, len(handles), path)

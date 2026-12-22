@@ -4,13 +4,13 @@ from pathlib import Path
 from typing import Any
 from fiction2world.engines.base import BuildResult, EngineCapability, EngineAdapter
 from fiction2world.engines.registry import register
-from fiction2world.engines.bridge import UEBridge
+from fiction2world.engines.ue.bridge import UEBridge
 from fiction2world.engines.ue.bind.resolver import BindingResolver
 from fiction2world.shared.ir.world.sequence import WorldIR
 
 
 @register("ue")
-class UEAdapter(EngineAdapter):
+class UEAdapterImpl(EngineAdapter):
     capability = EngineCapability(name="ue", length_unit="cm", handedness="left",
         up_axis="Z", native_fps=24.0, sequencer=True, realtime_gi=True,
         volumetric_fog=True, procedural_anim=True, lip_sync=True)
@@ -63,10 +63,18 @@ class UEAdapter(EngineAdapter):
         return submit(self, output_config)
 
     def save(self, path: str) -> None:
-        self.bridge.call("save_current_level", path=path)
+        p = Path(path)
+        if p.suffix:
+            p.parent.mkdir(parents=True, exist_ok=True)
+        else:
+            p.mkdir(parents=True, exist_ok=True)
+            p = p / "scene"
+        self.bridge.call("save_current_level", path=str(p))
         if self.bridge.offline_log:
             out = Path(path).with_suffix(".ue_commands.json")
             self.bridge.dump_offline(str(out))
 
     def teardown(self) -> None:
         self.bridge.offline_log.clear()
+
+UEAdapter = UEAdapterImpl

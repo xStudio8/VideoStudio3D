@@ -1,6 +1,6 @@
 """WorldIR.sequences → Sequencer 轨道。"""
 from __future__ import annotations
-from fiction2world.engines.ue.units.timebase import seconds_to_frames
+from fiction2world.shared.units.timebase import seconds_to_frames
 
 
 def build_all(adapter, world_ir, handles) -> None:

@@ -1,6 +1,6 @@
 from __future__ import annotations
-from fiction2world.engines.blender.units.coords import convert_point, convert_rotation
-from fiction2world.engines.lighting.light_node import temperature_to_blender
+from fiction2world.shared.units.coords import convert_point, convert_rotation
+from fiction2world.engines.blender.lighting.light_node import temperature_to_blender
 
 
 def spawn_light(adapter, light) -> str:

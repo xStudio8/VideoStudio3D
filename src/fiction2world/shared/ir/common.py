@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import re
 import uuid
+
+_rot3_lock = {"active": False}
 from enum import Enum
 from typing import Any, Generic, TypeVar
 
@@ -96,9 +98,6 @@ class Vec3(BaseModel):
         else:
             super().__init__(x=x, y=y, z=z)
 
-    def as_tuple(self):
-        return (self.x, self.y, self.z)
-
     def as_tuple(self) -> tuple[float, float, float]:
         return (self.x, self.y, self.z)
 
@@ -117,9 +116,21 @@ class Rot3(BaseModel):
     yaw: float = 0.0
     roll: float = 0.0
 
+
     def __init__(self, pitch=0.0, yaw=0.0, roll=0.0, **kw):
-        if isinstance(pitch,(list,tuple)): pitch,yaw,roll=(list(pitch)+[0,0])[:3]
-        super().__init__(pitch=pitch, yaw=yaw, roll=roll)
+        if _rot3_lock["active"]:
+            object.__setattr__(self, "__dict__", {"pitch": 0.0, "yaw": 0.0, "roll": 0.0})
+            return
+        if kw and not isinstance(pitch, (int, float)):
+            pitch = kw.get("pitch", 0.0); yaw = kw.get("yaw", 0.0); roll = kw.get("roll", 0.0)
+        if isinstance(pitch, (list, tuple)):
+            seq = list(pitch) + [0.0, 0.0, 0.0]
+            pitch, yaw, roll = seq[0], seq[1], seq[2]
+        _rot3_lock["active"] = True
+        try:
+            super().__init__(pitch=pitch, yaw=yaw, roll=roll)
+        finally:
+            _rot3_lock["active"] = False
 
 
 class Transform(BaseModel):
