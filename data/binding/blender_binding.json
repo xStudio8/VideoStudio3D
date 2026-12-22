@@ -1,0 +1,5 @@
+{
+  "characters": {"林风": "data/asset/characters/linfeng.blend"},
+  "props": {"茶杯": "data/asset/props/teacup.blend"},
+  "scenes": {}, "animation": {}, "audio": {}, "material": {}, "vfx": {}
+}

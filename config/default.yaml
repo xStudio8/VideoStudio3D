@@ -1,0 +1,5 @@
+fps: 24.0
+ir_units: {length: m, angle_deg: true, time: s, color: linear_rgb}
+binding:
+  ue: data/binding/ue_binding.json
+  blender: data/binding/blender_binding.json

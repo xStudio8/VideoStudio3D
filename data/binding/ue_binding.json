@@ -1,0 +1,7 @@
+{
+  "characters": {"林风": "/Game/Characters/LinFeng/BP_LinFeng.BP_LinFeng_C"},
+  "scenes": {"古风书房": "/Game/Maps/Ancient/Study"},
+  "props": {"茶杯": "/Game/Props/Teacup/SM_Teacup.SM_Teacup"},
+  "animation": {"走": "/Game/Anim/Walk"},
+  "audio": {}, "material": {}, "vfx": {}
+}
