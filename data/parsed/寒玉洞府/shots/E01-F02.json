@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "episode": "E01",
+  "id": "E01-F02",
+  "sort_order": 1,
+  "duration_sec": null,
+  "text": "@duration:3\n【画面·无配音仅环境音】中景：李寒玉推石门而入，洞内幽光浮动。\n【画面·无配音仅环境音】推镜：镜头随他深入洞道。",
+  "cover": "",
+  "video": "",
+  "asset_ids": [],
+  "cuts": [
+    {
+      "seconds": 3,
+      "size": "medium",
+      "camera": "Static Shot",
+      "shot": "中景：李寒玉推石门而入，洞内幽光浮动。 推镜：镜头随他深入洞道。"
+    }
+  ],
+  "dialogues": []
+}

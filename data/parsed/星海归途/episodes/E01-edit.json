@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "ep": 1,
+  "cuts": [
+    {
+      "seconds": 3,
+      "size": "wide",
+      "camera": "Static Shot",
+      "shot": "全景：星港灯火通明，巡航舰静静停泊。 林望舒快步穿过检票廊桥。"
+    },
+    {
+      "seconds": 3,
+      "size": "close",
+      "camera": "Static Shot",
+      "shot": "近景：舰桥内，林望舒按住控制台。",
+      "dialogue_ref": "D_E01-F02-01_01"
+    },
+    {
+      "seconds": 1,
+      "size": "wide",
+      "camera": "Static Shot",
+      "shot": "远景：巡航舰破开云层升空，拖出长长的尾焰。"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "D_E01-F02-01_01",
+      "speaker_id": "旁白",
+      "text": "目的地，猎户臂外侧。"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "ep": 1,
+  "name": "第一集 开洞",
+  "segments": [
+    {
+      "id": "E01-F01",
+      "sort_order": 0,
+      "duration_sec": null,
+      "text": "@duration:3\n【画面·无配音仅环境音】远景：寒玉洞府矗立在雪山之巅，风雪呼啸。\n【画面·无配音仅环境音】李寒玉踏上冰阶，仰望洞门。",
+      "cover": "",
+      "video": "",
+      "asset_ids": [],
+      "cuts": [
+        {
+          "seconds": 3,
+          "size": "wide",
+          "camera": "Static Shot",
+          "shot": "远景：寒玉洞府矗立在雪山之巅，风雪呼啸。 李寒玉踏上冰阶，仰望洞门。"
+        }
+      ],
+      "dialogues": []
+    },
+    {
+      "id": "E01-F02",
+      "sort_order": 1,
+      "duration_sec": null,
+      "text": "@duration:3\n【画面·无配音仅环境音】中景：李寒玉推石门而入，洞内幽光浮动。\n【画面·无配音仅环境音】推镜：镜头随他深入洞道。",
+      "cover": "",
+      "video": "",
+      "asset_ids": [],
+      "cuts": [
+        {
+          "seconds": 3,
+          "size": "medium",
+          "camera": "Static Shot",
+          "shot": "中景：李寒玉推石门而入，洞内幽光浮动。 推镜：镜头随他深入洞道。"
+        }
+      ],
+      "dialogues": []
+    },
+    {
+      "id": "E01-F03",
+      "sort_order": 2,
+      "duration_sec": null,
+      "text": "@duration:3\n【画面·无配音仅环境音】特写：洞心寒玉泛起蓝芒。\n【旁白·慢速清晰·同步字幕】旁白：传说，寒玉之内封着上古剑意。",
+      "cover": "",
+      "video": "",
+      "asset_ids": [],
+      "cuts": [
+        {
+          "seconds": 3,
+          "size": "extreme_close",
+          "camera": "Static Shot",
+          "shot": "特写：洞心寒玉泛起蓝芒。",
+          "dialogue_ref": "D_E01-F03-01_01"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "D_E01-F03-01_01",
+          "speaker_id": "旁白",
+          "text": "传说，寒玉之内封着上古剑意。"
+        }
+      ]
+    }
+  ]
+}

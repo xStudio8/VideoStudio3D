@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "episode": "E01",
+  "id": "E01-F01",
+  "sort_order": 0,
+  "duration_sec": null,
+  "text": "@duration:3\n【画面·无配音仅环境音】远景：寒玉洞府矗立在雪山之巅，风雪呼啸。\n【画面·无配音仅环境音】李寒玉踏上冰阶，仰望洞门。",
+  "cover": "",
+  "video": "",
+  "asset_ids": [],
+  "cuts": [
+    {
+      "seconds": 3,
+      "size": "wide",
+      "camera": "Static Shot",
+      "shot": "远景：寒玉洞府矗立在雪山之巅，风雪呼啸。 李寒玉踏上冰阶，仰望洞门。"
+    }
+  ],
+  "dialogues": []
+}

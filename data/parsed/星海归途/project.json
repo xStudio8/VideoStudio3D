@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "source": "星海归途",
+  "project": {
+    "id": 2,
+    "title": "星海归途",
+    "description": "《星海归途》演示导出项目"
+  },
+  "script": {
+    "id": 2,
+    "name": "星海归途 剧本",
+    "source": null,
+    "summary": null
+  }
+}

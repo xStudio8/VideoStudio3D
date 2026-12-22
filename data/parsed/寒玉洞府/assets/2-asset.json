@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "id": 2,
+  "type": "scene",
+  "asset_type": "image",
+  "name": "雪山洞府",
+  "cover": "",
+  "url": "",
+  "params": {
+    "description": "主要场景"
+  },
+  "derive_id": null
+}

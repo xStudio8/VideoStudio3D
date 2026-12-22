@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "episode": "E01",
+  "id": "E01-F03",
+  "sort_order": 2,
+  "duration_sec": null,
+  "text": "@duration:3\n【画面·无配音仅环境音】特写：洞心寒玉泛起蓝芒。\n【旁白·慢速清晰·同步字幕】旁白：传说，寒玉之内封着上古剑意。",
+  "cover": "",
+  "video": "",
+  "asset_ids": [],
+  "cuts": [
+    {
+      "seconds": 3,
+      "size": "extreme_close",
+      "camera": "Static Shot",
+      "shot": "特写：洞心寒玉泛起蓝芒。",
+      "dialogue_ref": "D_E01-F03-01_01"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "D_E01-F03-01_01",
+      "speaker_id": "旁白",
+      "text": "传说，寒玉之内封着上古剑意。"
+    }
+  ]
+}

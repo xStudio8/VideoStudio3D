@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "episode": "E01",
+  "id": "E01-F01",
+  "sort_order": 0,
+  "duration_sec": null,
+  "text": "@duration:3\n【画面·无配音仅环境音】全景：星港灯火通明，巡航舰静静停泊。\n【画面·无配音仅环境音】林望舒快步穿过检票廊桥。",
+  "cover": "",
+  "video": "",
+  "asset_ids": [],
+  "cuts": [
+    {
+      "seconds": 3,
+      "size": "wide",
+      "camera": "Static Shot",
+      "shot": "全景：星港灯火通明，巡航舰静静停泊。 林望舒快步穿过检票廊桥。"
+    }
+  ],
+  "dialogues": []
+}

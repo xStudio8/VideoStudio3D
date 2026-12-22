@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "episode": "E01",
+  "id": "E01-F03",
+  "sort_order": 2,
+  "duration_sec": null,
+  "text": "远景：巡航舰破开云层升空，拖出长长的尾焰。",
+  "cover": "",
+  "video": "",
+  "asset_ids": [],
+  "cuts": [
+    {
+      "seconds": 1,
+      "size": "wide",
+      "camera": "Static Shot",
+      "shot": "远景：巡航舰破开云层升空，拖出长长的尾焰。"
+    }
+  ],
+  "dialogues": []
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "id": 6,
+  "type": "prop",
+  "asset_type": "image",
+  "name": "星图仪",
+  "cover": "",
+  "url": "",
+  "params": {
+    "description": "关键道具"
+  },
+  "derive_id": null
+}

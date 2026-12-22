@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "episode": "E01",
+  "id": "E01-F02",
+  "sort_order": 1,
+  "duration_sec": null,
+  "text": "@duration:3\n【画面·无配音仅环境音】近景：舰桥内，林望舒按住控制台。\n【旁白·慢速清晰·同步字幕】旁白：目的地，猎户臂外侧。",
+  "cover": "",
+  "video": "",
+  "asset_ids": [],
+  "cuts": [
+    {
+      "seconds": 3,
+      "size": "close",
+      "camera": "Static Shot",
+      "shot": "近景：舰桥内，林望舒按住控制台。",
+      "dialogue_ref": "D_E01-F02-01_01"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "D_E01-F02-01_01",
+      "speaker_id": "旁白",
+      "text": "目的地，猎户臂外侧。"
+    }
+  ]
+}

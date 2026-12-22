@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "source": "寒玉洞府",
+  "project": {
+    "id": 1,
+    "title": "寒玉洞府",
+    "description": "《寒玉洞府》演示导出项目"
+  },
+  "script": {
+    "id": 1,
+    "name": "寒玉洞府 剧本",
+    "source": null,
+    "summary": null
+  }
+}
