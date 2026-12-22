@@ -1,0 +1,2 @@
+[console_scripts]
+f2w = fiction2world.cli:main

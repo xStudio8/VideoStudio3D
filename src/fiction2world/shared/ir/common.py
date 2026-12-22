@@ -133,6 +133,14 @@ class Rot3(BaseModel):
             _rot3_lock["active"] = False
 
 
+    @property
+    def x(self): return self.pitch   # 兼容：旧代码把 Rot3 当 xyz 用
+    @property
+    def y(self): return self.yaw
+    @property
+    def z(self): return self.roll
+
+
 class Transform(BaseModel):
     """变换。length_unit 显式标注，默认米（UE 适配器会 ×100 转厘米）。"""
 

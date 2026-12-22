@@ -1,99 +1,89 @@
-"""坐标系约定与转换。
+"""坐标系约定与转换（Z-up 右手为 IR 内部分量序）。
 
-为什么这块最容易出 bug：
-    世界坐标的"轴交换"必须同时处理 位置 / 向量 / 旋转 / 缩放，
-    且旋转在轴交换后会变手性（左手↔右手），需要对角度取反补偿。
+口径定稿（2026-12）：
+    IR    ：分量序 (X, Y, Z)，其中 Z=up、Y=forward、右手系，长度单位 m
+    UE    ：分量序 (X, Y, Z)，Z=up、X=forward、左手系，长度单位 cm
+    Blender：分量序 (X, Y, Z)，Z=up、Y=forward(背向)、右手系，长度单位 m
 
-IR 内部：右手系、Y-up、X 正向前（glTF 风格）
-UE     ：左手系、Z-up、X 正向前、Y 向右
-Blender：右手系、Z-up、X 正向前、Y 向左（等价于 IR 绕 X 转 -90°）
+为什么 IR 用 Z-up：
+    printfilm 导出的 world 命名空间（position_m / bounds / anchor_points）
+    以及 UE、Blender 都是 Z-up。IR 若取 Y-up，每个坐标都要多绕一次 X，
+    历史上已多次出现"角色躺倒、相机埋地"的镜像 bug。统一 Z-up 后，
+    IR → Blender 只做长度单位与手性符号，IR → UE 只做 Y 轴镜像 + cm。
 
-转换表（IR → UE）：
-    IR(x, y, z) -> UE(x, z, y)      长度再 ×100
-    IR 的 +Y(up) -> UE 的 +Z(up) ✓
-    因为手性变化，pitch/yaw 需要符号修正（见 convert_rotation）
-
-转换表（IR → Blender）：
-    IR(x, y, z) -> Blender(x, -z, y)   长度 ×1
-    手性不变（都是右手系），仅需轴交换
+转换表：
+    IR → UE     : (x, y, z) -> (-x,  y,  z) * 100   左手化：X 取反
+    IR → Blender: (x, y, z) -> ( x, -y,  z) * 1     右手系，Y 取反（前方向相反）
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, Tuple
 
 from fiction2world.shared.ir.common import Rot3, Vec3
 
 Handedness = Literal["left", "right"]
 
+UP_AXIS = "Z"
+HANDEDNESS: Literal["right"] = "right"
 
-@dataclass(frozen=True)
-class AxisConvention:
-    name: str
-    up_axis: str  # "X" | "Y" | "Z"
-    handedness: Handedness
-    length_unit: str  # "m" | "cm"
-    forward_axis: str = "X"
+# IR → 目标的 (轴索引, 符号)。轴索引在 Z-up 口径下恒等，只需处理符号与手性。
+_AXES: dict[tuple[str, str], tuple[tuple[int, int, int], tuple[float, float, float]]] = {
+    ("IR", "UE"): ((0, 1, 2), (-1.0, 1.0, 1.0)),
+    ("UE", "IR"): ((0, 1, 2), (-1.0, 1.0, 1.0)),
+    ("IR", "Blender"): ((0, 1, 2), (1.0, -1.0, 1.0)),
+    ("Blender", "IR"): ((0, 1, 2), (1.0, -1.0, 1.0)),
+    ("IR", "IR"): ((0, 1, 2), (1.0, 1.0, 1.0)),
+    ("UE", "Blender"): ((0, 1, 2), (-1.0, -1.0, 1.0)),
+    ("Blender", "UE"): ((0, 1, 2), (-1.0, -1.0, 1.0)),
+}
 
+_LENGTH_UNIT = {"IR": "m", "Blender": "m", "UE": "cm"}
 
-IR_CONVENTION = AxisConvention("IR", "Y", "right", "m", "X")
-UE_CONVENTION = AxisConvention("UE", "Z", "left", "cm", "X")
-BLENDER_CONVENTION = AxisConvention("Blender", "Z", "right", "m", "X")
-
-# IR -> 目标引擎的轴映射：(i, j, k) 表示 目标分量依次取 IR 的第 i/j/k 个分量（0基）
-# UE: (x,y,z) <- (IR.x, IR.z, IR.y)
-_IR_TO_UE_AXES = (0, 2, 1)
-# Blender: (x,y,z) <- (IR.x, -IR.z, IR.y)
-_IR_TO_BLENDER_AXES = (0, 2, 1)
-_IR_TO_BLENDER_SIGN = (1.0, -1.0, 1.0)
-
-_CONVENTIONS = {"IR": IR_CONVENTION, "UE": UE_CONVENTION, "Blender": BLENDER_CONVENTION}
+_ALIAS = {"ue": "UE", "ir": "IR", "blender": "Blender"}
 
 
-def _norm(n):
-    return {"ue": "UE", "ir": "IR", "blender": "Blender"}.get(n.lower(), n)
+def _norm(name: str) -> str:
+    return _ALIAS.get(name.lower(), name) if isinstance(name, str) else name
 
 
-def _get(name):
-    name = _norm(name)
-    if name not in _CONVENTIONS:
-        raise KeyError(f"未知坐标系: {name}，可选 {list(_CONVENTIONS)}")
-    return _CONVENTIONS[name]
+def _as_vec3(v: Vec3 | Tuple[float, float, float]) -> tuple[float, float, float]:
+    return v.as_tuple() if isinstance(v, Vec3) else (float(v[0]), float(v[1]), float(v[2]))
 
 
-def _as_vec3(v: Vec3 | tuple[float, float, float]) -> tuple[float, float, float]:
-    return v.as_tuple() if isinstance(v, Vec3) else v
+def _length_scale(src: str, dst: str) -> float:
+    s, d = _LENGTH_UNIT[_norm(src)], _LENGTH_UNIT[_norm(dst)]
+    to_m = 1.0 if s == "m" else 0.01
+    return to_m * (1.0 if d == "m" else 100.0)
 
 
-# --------------------------------------------------------------------------
-# 长度缩放
-# --------------------------------------------------------------------------
-
-
-def _length_scale(src: AxisConvention, dst: AxisConvention) -> float:
-    """米/厘米互换。IR 与 Blender 都是米，UE 是厘米。"""
-    to_m = 1.0 if src.length_unit == "m" else 0.01
-    to_dst = 1.0 if dst.length_unit == "m" else 100.0
-    return to_m * to_dst
-
-
-# --------------------------------------------------------------------------
-# 位置 / 向量
-# --------------------------------------------------------------------------
+def _axes(src: str, dst: str) -> tuple[tuple[int, int, int], tuple[float, float, float]]:
+    s, d = _norm(src), _norm(dst)
+    if s == d:
+        return ((0, 1, 2), (1.0, 1.0, 1.0))
+    key = (s, d)
+    if key in _AXES:
+        return _AXES[key]
+    # 兜底：经 IR 中转，且加防递归保护
+    a1, sg1 = _axes(s, "IR")
+    a2, sg2 = _axes("IR", d)
+    axes = tuple(a2[i] for i in a1)
+    signs = tuple(sg1[i] * sg2[a1[i]] for i in range(3))
+    return axes, signs  # type: ignore[return-value]
 
 
 def convert_point(
-    v: Vec3 | tuple[float, float, float],
-    src: str = "IR", dst: str = "UE",
+    v: Vec3 | Tuple[float, float, float],
+    src: str = "IR",
+    dst: str = "UE",
     scale_length: bool = True,
 ) -> Vec3:
-    """转换位置。位置需要长度缩放；方向向量请用 convert_vector。"""
+    """转换位置（含长度单位缩放）。方向向量请用 convert_vector。"""
     x, y, z = _as_vec3(v)
-    if _norm(src) == _norm(dst):
+    s, d = _norm(src), _norm(dst)
+    if s == d:
         return Vec3(x=x, y=y, z=z)
-    k = _length_scale(_get(src), _get(dst)) if scale_length else 1.0
-    src, dst = _norm(src), _norm(dst)
+    k = _length_scale(src, dst) if scale_length else 1.0
     axes, signs = _axes(src, dst)
     raw = (x, y, z)
     return Vec3(
@@ -104,66 +94,141 @@ def convert_point(
 
 
 def convert_vector(
-    v: Vec3 | tuple[float, float, float],
-    src: str = "IR", dst: str = "UE",
+    v: Vec3 | Tuple[float, float, float],
+    src: str = "IR",
+    dst: str = "UE",
 ) -> Vec3:
-    """转换方向向量（法线/速度/前向）。不做长度缩放，只做轴交换与符号。"""
+    """转换方向向量（法线/前向/速度）。不做长度缩放。"""
     return convert_point(v, src, dst, scale_length=False)
 
 
-def _axes(src: str, dst: str) -> tuple[tuple[int, int, int], tuple[float, float, float]]:
-    """返回 (轴索引映射, 符号)。当前只实现 IR↔UE / IR↔Blender，其余经 IR 中转。"""
-    if src == dst:
-        return ((0, 1, 2), (1.0, 1.0, 1.0))
-    src, dst = _norm(src), _norm(dst)
-    if src == "IR" and dst == "UE":
-        return (_IR_TO_UE_AXES, (1.0, 1.0, 1.0))
-    if src == "UE" and dst == "IR":
-        return (_IR_TO_UE_AXES, (1.0, 1.0, 1.0))
-    if src == "IR" and dst == "Blender":
-        return (_IR_TO_BLENDER_AXES, _IR_TO_BLENDER_SIGN)
-    if src == "Blender" and dst == "IR":
-        return ((0, 2, 1), (1.0, 1.0, -1.0))
-    src, dst = _norm(src), _norm(dst)
-    if src == dst:
-        return ((0, 1, 2), (1.0, 1.0, 1.0))
-    # 兜底：经 IR 中转
-    a1, s1 = _axes(src, "IR")
-    a2, s2 = _axes("IR", dst)
-    axes = tuple(a2[i] for i in a1)
-    signs = tuple(s1[i] * s2[a1[i]] for i in range(3))
-    return axes, signs  # type: ignore[return-value]
+# --- 引擎专用快捷函数（文档第 5 章口径） ------------------------------------
+
+def to_ue_location(p) -> list[float]:
+    """世界坐标：IR(Z-up, m) -> UE(Z-up, cm)。X 取反翻手性。"""
+    v = convert_point(p, "IR", "UE")
+    return [v.x, v.y, v.z]
+
+
+def to_blender_location(p) -> list[float]:
+    """世界坐标：IR(Z-up, m) -> Blender(Z-up, m)。Y 取反（前方向相反）。"""
+    v = convert_point(p, "IR", "Blender")
+    return [v.x, v.y, v.z]
 
 
 # --------------------------------------------------------------------------
 # 旋转
 # --------------------------------------------------------------------------
 
-
 def convert_rotation(r: Rot3, src: str = "IR", dst: str = "UE") -> Rot3:
     """转换欧拉角（度）。
 
-    轴交换后手性变化时，绕被交换轴的角度需要取反。
-    IR(右手,Y-up) -> UE(左手,Z-up)：Y↔Z 交换导致 pitch/yaw 符号翻转。
+    Z-up 口径下三轴含义：
+        pitch = 绕 X      yaw = 绕 Z(up)      roll = 绕 Y(forward)
+    手性变化（右手↔左手）时，绕非 up 轴的两个角取反。
     """
-    src_n, dst_n = _norm(src), _norm(dst)
-    if src_n == dst_n:
+    s, d = _norm(src), _norm(dst)
+    if s == d:
         return Rot3(pitch=r.pitch, yaw=r.yaw, roll=r.roll)
 
     p, y, rl = r.pitch, r.yaw, r.roll
 
-    if src == "IR" and dst == "UE":
-        # IR: pitch绕X, yaw绕Y(up), roll绕Z
-        # UE: pitch绕Y, yaw绕Z(up), roll绕X  —— 左手系，yaw 取反
+    if s == "IR" and d == "UE":
+        # 右手→左手：绕 up(Z) 的 yaw 取反，pitch 取反，roll 保持
         return Rot3(pitch=-p, yaw=-y, roll=rl)
-    if src == "UE" and dst == "IR":
+    if s == "UE" and d == "IR":
         return Rot3(pitch=-p, yaw=-y, roll=rl)
-    if src == "IR" and dst == "Blender":
-        # 同为右手系，仅 Y-up -> Z-up，等价于绕 X 旋转 +90°
-        return Rot3(pitch=p, yaw=-rl, roll=y)
-    if src == "Blender" and dst == "IR":
-        return Rot3(pitch=p, yaw=rl, roll=-y)
+    if s == "IR" and d == "Blender":
+        # 同为右手、同为 Z-up：仅 forward 的 Y 取反 → yaw/roll 取反
+        return Rot3(pitch=p, yaw=-y, roll=-rl)
+    if s == "Blender" and d == "IR":
+        return Rot3(pitch=p, yaw=-y, roll=-rl)
 
-    # 兜底：经 IR 中转
-    mid = convert_rotation(r, src, "IR")
-    return convert_rotation(mid, "IR", dst)
+    # 兜底：经 IR 中转（深度已受限，不会自递归）
+    mid = convert_rotation(r, s, "IR")
+    return convert_rotation(mid, "IR", d)
+
+
+def look_at_rotator(
+    eye: tuple[float, float, float],
+    target: tuple[float, float, float],
+    up: tuple[float, float, float] = (0.0, 0.0, 1.0),
+) -> tuple[float, float, float]:
+    """Z-up 右手系 look-at → (pitch, yaw, roll) 度。
+
+    退化保护：
+      - eye 与 target 重合 → 返回全 0
+      - 视线与 up 平行（正俯/正仰，万向节锁）→ yaw 锁定为 0，避免 atan2(0,0) 抖动
+    """
+    import math
+
+    dx = target[0] - eye[0]
+    dy = target[1] - eye[1]
+    dz = target[2] - eye[2]
+    length = math.sqrt(dx * dx + dy * dy + dz * dz)
+    _EPS = 1e-4
+    if length < _EPS:
+        return (0.0, 0.0, 0.0)
+
+    inv = 1.0 / length
+    vx, vy, vz = dx * inv, dy * inv, dz * inv
+
+    # pitch: 绕 X，抬头为正
+    pitch = math.degrees(math.asin(max(-1.0, min(1.0, vz))))
+    horiz = math.hypot(vx, vy)
+    if horiz < _EPS:
+        yaw = 0.0  # 万向节锁
+    else:
+        # yaw: 绕 Z(up)，从 +X 转向 +Y
+        yaw = math.degrees(math.atan2(vy, vx))
+    return (pitch, yaw, 0.0)
+
+
+def facing_to_yaw(facing_deg: float, src: str = "IR", dst: str = "UE") -> float:
+    """把 Z-up 的 facing_deg（绕 Z，从 +X 起算）转到目标引擎的 yaw。"""
+    r = convert_rotation(Rot3(pitch=0.0, yaw=facing_deg, roll=0.0), src, dst)
+    return r.yaw
+
+
+# ---- 兼容别名（旧 API：AxisConvention / UE_CONVENTION / convert_vector） ----
+from typing import Literal as _L  # noqa: E402
+AxisConvention = None
+try:
+    from dataclasses import dataclass as _dc
+
+    @_dc(frozen=True)
+    class _AxisConvention:
+        name: str
+        up_axis: str
+        handedness: _L("left", "right")
+        length_unit: str
+        forward_axis: str = "X"
+
+    IR_CONVENTION = _AxisConvention("IR", "Z", "right", "m", "Y")
+    UE_CONVENTION = _AxisConvention("UE", "Z", "left", "cm", "X")
+    BLENDER_CONVENTION = _AxisConvention("Blender", "Z", "right", "m", "Y")
+    AxisConvention = _AxisConvention
+except Exception:  # pragma: no cover
+    UE_CONVENTION = BLENDER_CONVENTION = None
+
+
+def convert_vector(v, src: str = "IR", dst: str = "UE"):
+    """方向向量转换（不缩放，平移部分用 convert_point）。"""
+    x, y, z = (v.as_tuple() if hasattr(v, "as_tuple") else tuple(v))
+    n = lambda s: str(s).lower()  # noqa: E731
+    s, d = n(src), n(dst)
+    if s == d:
+        return Vec3(x, y, z)
+    pair = {("ir", "ue"), ("ue", "ir"), ("ir", "blender"), ("blender", "ir"),
+            ("ue", "blender"), ("blender", "ue")}
+    if (s, d) == ("ir", "ue"):
+        return Vec3(-x, y, z)
+    if (s, d) == ("ue", "ir"):
+        return Vec3(-x, y, z)
+    if (s, d) == ("ir", "blender"):
+        return Vec3(x, -y, z)
+    if (s, d) == ("blender", "ir"):
+        return Vec3(x, -y, z)
+    # ue <-> blender ：经 IR 中转
+    a = convert_vector((x, y, z), src, "IR")
+    return convert_vector(a, "IR", dst)

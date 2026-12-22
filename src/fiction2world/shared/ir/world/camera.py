@@ -32,6 +32,9 @@ class CameraIR(IRBase):
     focus_mode: FocusMode = "auto"
 
     camera_type: CameraType = "cinema"
+    shot_size: str | None = Field(default=None, description="景别规范英文")
+    angle: str | None = Field(default=None, description="机位角规范英文")
+    movement: str | None = Field(default=None, description="运镜规范英文")
     look_at: Vec3 | None = Field(default=None, description="世界坐标注视点，优先于 rotation")
     up_hint: Vec3 | None = None
 

@@ -44,3 +44,7 @@ def kelvin_to_rgb565(kelvin: float) -> int:
     """色温 → RGB565。部分引擎的旧灯光通道（如可调色 LED 道具）需要整数色。"""
     r, g, b = kelvin_to_srgb(kelvin)
     return (int(r * 31) << 11) | (int(g * 63) << 5) | int(b * 31)
+
+
+def temperature_to_rgb(kelvin: float):
+    return kelvin_to_srgb(kelvin)

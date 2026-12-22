@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: fiction2world
+Version: 0.1.0
+Summary: 小说 → ScriptIR → WorldIR → UE/Blender 的短剧生成管线
+Requires-Python: >=3.10
+Requires-Dist: pydantic>=2.5
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: jsonschema>=4.20
+Requires-Dist: numpy>=1.26
+Requires-Dist: rich>=13.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4; extra == "dev"
+Requires-Dist: pytest-cov; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
+Requires-Dist: mypy; extra == "dev"

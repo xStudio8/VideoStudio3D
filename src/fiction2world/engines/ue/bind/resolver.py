@@ -41,7 +41,7 @@ class BindingResolver:
         ident = self.report.key(key)
         table = self.bindings.get(key.kind, {})
         path = table.get(key.name)
-        if isinstance(path, dict)
+        if isinstance(path, dict) :
             path = path.get(key.variant or "default")
         if not path:
             self.report.missing.append(ident)
