@@ -1,4 +1,4 @@
-"""景别语义 → 焦段/拍摄距离（引擎无关）。数值来自 presets/shot_size.json。"""
+"""景别语义 → 焦段/拍摄距离（引擎无关）。数值来自 preset/shot_size.json。"""
 from __future__ import annotations
 from pathlib import Path
 import json
@@ -12,7 +12,7 @@ _cache: dict | None = None
 def _presets() -> dict:
     global _cache
     if _cache is None:
-        p = Path(__file__).resolve().parents[4] / "presets" / "shot_size.json"
+        p = Path(__file__).resolve().parents[4] / "preset" / "shot_size.json"
         _cache = json.loads(p.read_text()) if p.exists() else _DEFAULT
     return _cache
 

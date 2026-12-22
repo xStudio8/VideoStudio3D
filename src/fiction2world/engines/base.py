@@ -72,7 +72,7 @@ class EngineAdapter(ABC):
 
     @abstractmethod
     def setup_project(self, config: dict) -> None:
-        """初始化工程/场景。config 来自 configs/{engine}.yaml。"""
+        """初始化工程/场景。config 来自 config/{engine}.yaml。"""
 
     @abstractmethod
     def bind_assets(self, binding_path: str) -> None:

@@ -1,4 +1,4 @@
-"""配置加载：configs/default.yaml + configs/{engine}.yaml 合并。"""
+"""配置加载：config/default.yaml + config/{engine}.yaml 合并。"""
 from __future__ import annotations
 from pathlib import Path
 from typing import Any
@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_config(engine: str | None = None, name: str = "default") -> dict[str, Any]:
-    cfg = load_yaml(ROOT / "configs" / f"{name}.yaml") or {}
+    cfg = load_yaml(ROOT / "config" / f"{name}.yaml") or {}
     if engine:
-        ec = ROOT / "configs" / f"{engine}.yaml"
+        ec = ROOT / "config" / f"{engine}.yaml"
         if ec.exists():
             cfg.update(load_yaml(ec) or {})
     cfg.setdefault("binding", {}).setdefault("ue", str(ROOT / "data/binding/ue_binding.json"))

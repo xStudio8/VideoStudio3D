@@ -1,4 +1,4 @@
-"""天气/时间 → 环境（引擎无关）。数值来自 presets/weather.json。"""
+"""天气/时间 → 环境（引擎无关）。数值来自 preset/weather.json。"""
 from __future__ import annotations
 
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 from fiction2world.shared.ir.world.environment import EnvironmentIR
 from fiction2world.script2ir.enums import norm_enum
 
-_PRESETS = Path(__file__).resolve().parents[4] / "presets"
+_PRESETS = Path(__file__).resolve().parents[4] / "preset"
 _cache: dict | None = None
 
 _TIME_MAP = {
@@ -43,7 +43,7 @@ def weather_preset(weather: str | None) -> dict:
     p = _load(w) if w else {}
     if w and not p:
         import logging
-        logging.getLogger(__name__).warning("天气预设缺失: %s（presets/weather.json）", w)
+        logging.getLogger(__name__).warning("天气预设缺失: %s（preset/weather.json）", w)
     return dict(p)
 
 
